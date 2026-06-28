@@ -522,6 +522,61 @@ PROJECTS = {
             {'src': 'images/aeon_hadong_3.jpg', 'alt': 'Thi công cải tạo hệ thống PCCC các gian hàng'},
             {'src': 'images/aeon_hadong_4.jpg', 'alt': 'Thi công cải tạo hệ thống PCCC các gian hàng'},
         ],
+    },
+    'nha-o-xa-hoi-ct1-co-linh': {
+        'slug': 'nha-o-xa-hoi-ct1-co-linh',
+        'name': 'Nhà ở xã hội tại ô đất CT thuộc ô quy hoạch CT1 Cổ Linh',
+        'category': 'Chung Cư',
+        'category_icon': 'fa-building',
+        'category_color': '#1a3a5c',
+        'short_desc': 'Thiết kế bản vẽ thi công hệ thống PCCC & tổng thể cho dự án NOXH quy mô 16 tầng nổi, 02 tầng hầm.',
+        'location': 'Phường Long Biên, TP. Hà Nội',
+        'client': 'Công ty Cổ phần Cổ Linh',
+        'year': '2025',
+        'role': 'Đơn vị tư vấn thiết kế',
+        'scale': '02 tầng hầm, 16 tầng nổi và 01 tầng tum (Mật độ XD: 39.1%, Chiều cao PCCC: 55.65m)',
+        'scope': 'Thiết kế bản vẽ thi công kiến trúc, kết cấu và hệ thống PCCC.',
+        'description': 'Dự án xây dựng Nhà ở xã hội tại ô đất CT thuộc ô quy hoạch CT1, thuộc Dự án xây dựng hạ tầng kỹ thuật khu đất để đấu giá quyền sử dụng đất tại phường Long Biên, quận Long Biên, Hà Nội. Tòa chung cư nổi bật với mật độ xây dựng lý tưởng 39.1%, bố trí 02 tầng hầm rộng rãi cùng hệ thống PCCC đạt chuẩn chiều cao 55.65m hiện đại.',
+        'highlights': [
+            {
+                'title': 'Mật độ xây dựng lý tưởng',
+                'icon': 'fa-chart-pie',
+                'content': 'Mật độ xây dựng chỉ chiếm khoảng 39,1%, tối ưu hơn 60% diện tích đất cho cây xanh, giao thông nội khu và các tiện ích công cộng.'
+            },
+            {
+                'title': 'Không gian đỗ xe tối ưu',
+                'icon': 'fa-square-parking',
+                'content': 'Việc trang bị đến 02 tầng hầm cho khối nhà cao 16 tầng giúp giải quyết tốt nhu cầu đỗ xe cho toàn bộ cư dân sinh sống.'
+            },
+            {
+                'title': 'Tiêu chuẩn PCCC hiện đại',
+                'icon': 'fa-shield-halved',
+                'content': 'Chiều cao an toàn PCCC là 55.650 m được thiết kế tuân thủ nghiêm ngặt các tiêu chuẩn an toàn PCCC mới nhất cho chung cư.'
+            }
+        ],
+        'work_items': [
+            {
+                'title': 'Tư vấn Thiết kế Bản vẽ Thi công',
+                'icon': 'fa-pen-ruler',
+                'tasks': [
+                    'Khảo sát chỉ tiêu quy hoạch, lập bản vẽ thiết kế kỹ thuật thi công kiến trúc và kết cấu chi tiết.',
+                    'Tối ưu hóa công năng mặt bằng, giao thông nội khu và vị trí thoát hiểm.'
+                ]
+            },
+            {
+                'title': 'Thiết kế và Pháp lý hệ thống PCCC',
+                'icon': 'fa-fire-extinguisher',
+                'tasks': [
+                    'Thiết kế chi tiết hệ thống báo cháy, chữa cháy tự động, thông gió hút khói tầng hầm & tạo áp cầu thang.',
+                    'Hoàn thiện hồ sơ thiết kế cơ sở và bản vẽ thi công trình duyệt thẩm duyệt PCCC theo đúng chiều cao 55.65m.'
+                ]
+            }
+        ],
+        'images': [
+            {'src': 'images/project_co_linh_1.jpg', 'alt': 'Phối cảnh dự án Nhà ở xã hội CT1 Cổ Linh'},
+            {'src': 'images/project_co_linh_2.jpg', 'alt': 'Chi tiết quy mô xây dựng dự án Cổ Linh'},
+            {'src': 'images/project_co_linh_3.jpg', 'alt': 'Mặt bằng tổng thể quy hoạch dự án Cổ Linh'}
+        ]
     }
 }
 

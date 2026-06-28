@@ -1592,3 +1592,111 @@ img {
     /* Dots to hơn trên mobile để dễ bấm */
     .hero-dot { width: 12px; height: 12px; }
 }
+
+/* --- Floating Zalo Button --- */
+.zalo-float-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0068FF 0%, #0051C7 100%);
+    border-radius: 50px;
+    padding: 8px 16px 8px 8px;
+    box-shadow: 0 8px 24px rgba(0, 104, 255, 0.35);
+    text-decoration: none;
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    overflow: hidden;
+    height: 52px;
+}
+
+.zalo-float-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.zalo-float-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.zalo-float-text {
+    margin-left: 8px;
+    white-space: nowrap;
+    opacity: 1;
+    max-width: 100px;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng gợn sóng (Ripple) */
+.zalo-float-pulse {
+    position: absolute;
+    top: 50%;
+    left: 26px; /* Căn giữa với vị trí của icon */
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    background-color: rgba(0, 104, 255, 0.4);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    animation: zalo-ripple 2s infinite;
+}
+
+@keyframes zalo-ripple {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.7);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng Hover */
+.zalo-float-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 104, 255, 0.45);
+    background: linear-gradient(135deg, #0076FF 0%, #005CE6 100%);
+}
+
+.zalo-float-btn:hover .zalo-float-icon {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* Responsive trên Mobile */
+@media (max-width: 768px) {
+    .zalo-float-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 8px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        justify-content: center;
+    }
+
+    .zalo-float-text {
+        display: none; /* Ẩn text trên màn hình nhỏ */
+    }
+    
+    .zalo-float-pulse {
+        left: 50%; /* Căn giữa pulse cho nút hình tròn */
+    }
+}

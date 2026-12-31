@@ -9,4 +9,5 @@ urlpatterns = [
     path('du-an/<slug:project_slug>/', views.project_detail, name='project_detail'),
     path('tin-tuc/', views.news, name='news'),
     path('lien-he/', views.contact, name='contact'),
+    path('ho-so-nang-luc/', views.profile, name='profile'),
 ]

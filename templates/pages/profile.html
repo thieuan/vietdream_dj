@@ -1,0 +1,677 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ Sơ Năng Lực | {{ company.name }}</title>
+  <meta name="description" content="Hồ sơ năng lực {{ company.name }} — Tư vấn, thiết kế, thi công, bảo trì hệ thống Phòng cháy chữa cháy (PCCC) chuyên nghiệp.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+
+  <!-- Top viewer bar -->
+  <header class="viewer-topbar">
+    <div class="topbar-left">
+      <a href="{% url 'home' %}" class="topbar-back">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Trang chủ</span>
+      </a>
+      <span class="topbar-divider"></span>
+      <div class="topbar-title">Hồ sơ năng lực — {{ company.name }}</div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="tb-btn" id="tocBtn" aria-label="Mục lục">
+        <i class="fa-solid fa-table-cells-large"></i>
+        <span>Mục lục</span>
+      </button>
+      <button type="button" class="tb-btn" id="fsBtn" aria-label="Toàn màn hình">
+        <i class="fa-solid fa-expand"></i>
+        <span>Toàn màn hình</span>
+      </button>
+      <button type="button" class="tb-btn tb-btn--primary" id="printBtn" aria-label="In hoặc lưu PDF">
+        <i class="fa-solid fa-file-pdf"></i>
+        <span>In / Tải PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main interactive stage -->
+  <main class="viewer-stage" id="stage">
+    <button type="button" class="side-arrow side-arrow--prev" id="sidePrev" aria-label="Trang trước">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div id="book-wrap">
+      <div id="book">
+
+        <!-- ==================== TRANG 01: BÌA TRƯỚC ==================== -->
+        <section class="page" data-density="hard" aria-label="Trang bìa">
+          <div class="page-in">
+            <div class="photo cover-photo-tl">
+              <img src="{% static 'images/hero1.jpg' %}" alt="Công trình cao tầng Việt Dream">
+            </div>
+
+            <div class="cover-logo-box">
+              <img src="{% static 'images/logo.png' %}" alt="Logo {{ company.name }}">
+            </div>
+
+            <h1 class="cover-company">
+              CÔNG TY TNHH
+              <span>{{ company.short_name }}</span>
+            </h1>
+
+            <div class="cover-band">HỒ SƠ <strong>NĂNG LỰC</strong></div>
+
+            <div class="cover-accent-sq"></div>
+
+            <div class="photo cover-photo-mid">
+              <img src="{% static 'images/hethongbom.jpg' %}" alt="Hệ thống bơm phòng cháy chữa cháy">
+            </div>
+
+            <div class="cover-rule-v"></div>
+            <div class="cover-rule-h"></div>
+
+            <div class="cover-side-navy"></div>
+
+            <div class="photo cover-photo-bot">
+              <img src="{% static 'images/hethongchuachay.jpg' %}" alt="Thiết bị và hệ thống chữa cháy">
+            </div>
+
+            <div class="cover-vert-word" aria-hidden="true"><span>PROFILE</span></div>
+
+            <div class="cover-base-bar"></div>
+            <div class="cover-base-meta">{{ company.website }}</div>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 02: THƯ NGỎ ==================== -->
+        <section class="page" aria-label="Trang 2 - Thư ngỏ">
+          <div class="page-in">
+            <img src="{% static 'images/hero2.jpg' %}" alt="" class="spread-bg-left" aria-hidden="true">
+            <div class="spread-scrim"></div>
+
+            <div class="floating-panel">
+              <h2 class="panel-heading">Thư <span>ngỏ</span></h2>
+              <div class="letter-body">
+                <p><strong>{{ company.name }}</strong> xin trân trọng gửi lời chào trân trọng, lời chúc sức khỏe và thành công tới Quý khách hàng cùng Quý đối tác đã tin tưởng, đồng hành cùng chúng tôi trong suốt thời gian qua.</p>
+                <p>Với định hướng chuyên sâu trong lĩnh vực Phòng cháy chữa cháy (PCCC), Việt Dream tự hào mang đến giải pháp đồng bộ từ khảo sát, tư vấn thiết kế, thẩm duyệt pháp lý, thi công lắp đặt đến bảo trì định kỳ hệ thống PCCC cho các tòa nhà thương mại, văn phòng, chung cư, khu đô thị, khách sạn và nhà máy công nghiệp.</p>
+                <p>Sở hữu đội ngũ kỹ sư giàu kinh nghiệm và quy trình thi công chặt chẽ theo đúng quy chuẩn, tiêu chuẩn Việt Nam (TCVN), chúng tôi luôn đặt yếu tố an toàn tính mạng, tài sản của khách hàng và tiến độ công trình lên hàng đầu.</p>
+                <p>{{ company.name }} cam kết không ngừng nâng cao chất lượng dịch vụ, tối ưu chi phí đầu tư và đồng hành bền vững cùng Quý vị trong mọi công trình.</p>
+              </div>
+              <div class="letter-sign">
+                <span class="salute">Trân trọng kính chào!</span>
+                <strong>{{ company.name|upper }}</strong>
+                <small>{{ company.tagline }}</small>
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--left pf-footer--on-photo">
+              <div class="pf-pages">02<span>•</span>03</div>
+              <div class="pf-sep"></div>
+              <div class="pf-company">
+                <strong>{{ company.name|upper }}</strong>
+                Tư vấn, thiết kế &amp; thi công PCCC
+              </div>
+              <div class="pf-line"></div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 03: THÔNG TIN CÔNG TY ==================== -->
+        <section class="page" aria-label="Trang 3 - Thông tin công ty">
+          <div class="page-in">
+            <img src="{% static 'images/hero2.jpg' %}" alt="" class="spread-bg-right" aria-hidden="true">
+            <div class="spread-scrim"></div>
+
+            <div class="floating-panel">
+              <h2 class="panel-heading">Thông tin <span>công ty</span></h2>
+
+              <dl class="info-dl">
+                <dt>Tên công ty</dt>
+                <dd class="strong">{{ company.name|upper }}</dd>
+                <dt>Trụ sở chính</dt>
+                <dd>{{ company.hq }}</dd>
+                <dt>Chi nhánh</dt>
+                <dd>{{ company.branch }}</dd>
+                <dt>Điện thoại</dt>
+                <dd>{{ company.hotline_main }} – {{ company.hotline_sub }}</dd>
+                <dt>Email</dt>
+                <dd>{{ company.email }}</dd>
+                <dt>Website</dt>
+                <dd>{{ company.website }}</dd>
+              </dl>
+
+              <h3 class="info-subhead">Lĩnh vực hoạt động</h3>
+              <ul class="info-list">
+                <li>Tư vấn, thiết kế hệ thống Phòng cháy chữa cháy (PCCC) &amp; TAHK.</li>
+                <li>Thẩm duyệt hồ sơ pháp lý và nghiệm thu an toàn PCCC.</li>
+                <li>Thi công, lắp đặt hệ thống báo cháy tự động, chữa cháy Sprinkler, trạm bơm.</li>
+                <li>Bảo trì, bảo dưỡng định kỳ hệ thống và nạp bình chữa cháy.</li>
+                <li>Cung cấp vật tư, thiết bị PCCC đạt chuẩn (60+ dòng sản phẩm).</li>
+              </ul>
+
+              <div class="info-photos">
+                <img src="{% static 'images/hethongbom.jpg' %}" alt="Cụm máy bơm chữa cháy">
+                <img src="{% static 'images/hethongchuachay.jpg' %}" alt="Hệ thống chữa cháy tự động">
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--right pf-footer--on-photo">
+              <div class="pf-line"></div>
+              <div class="pf-pill">
+                <span class="pf-pill-tag">Company Profile</span>
+                <span class="pf-pill-phone">{{ company.hotline_main }}</span>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 04: TẦM NHÌN, SỨ MỆNH, GIÁ TRỊ ==================== -->
+        <section class="page" aria-label="Trang 4 - Tầm nhìn, Sứ mệnh, Giá trị cốt lõi">
+          <div class="page-in">
+            <div class="top-stripe-bar">
+              <h2 class="top-stripe-title">{{ company.name }}</h2>
+            </div>
+
+            <div class="vision-stack">
+              <div class="pillar">
+                <div class="pillar-head">
+                  <div class="hex-icon"><i class="fa-solid fa-eye"></i></div>
+                  <h3>Tầm nhìn</h3>
+                </div>
+                <p>Trở thành công ty hàng đầu Việt Nam về cung cấp giải pháp, thiết bị và thi công Phòng cháy chữa cháy, được mọi khách hàng, chủ đầu tư và đối tác tin tưởng lựa chọn.</p>
+                <p>Việt Dream hướng tới xây dựng môi trường làm việc chuyên nghiệp, tiên phong ứng dụng công nghệ mới để tạo ra những công trình an toàn và bền vững theo thời gian.</p>
+              </div>
+
+              <div class="pillar">
+                <div class="pillar-head">
+                  <div class="hex-icon"><i class="fa-solid fa-bullseye"></i></div>
+                  <h3>Sứ mệnh</h3>
+                </div>
+                <p>Bảo vệ sự sống và tài sản bằng những tiêu chuẩn an toàn cao nhất, góp phần xây dựng một xã hội phát triển bền vững và an ninh.</p>
+                <p>Mỗi công trình do Việt Dream triển khai đều đảm bảo các yếu tố cốt lõi: đúng quy chuẩn kỹ thuật, an toàn tại công trường, tiến độ cam kết và tối ưu chi phí cho chủ đầu tư.</p>
+              </div>
+
+              <div class="pillar">
+                <div class="pillar-head">
+                  <div class="hex-icon"><i class="fa-solid fa-gem"></i></div>
+                  <h3>Giá trị cốt lõi</h3>
+                </div>
+                <div class="pillar-values">
+                  <div class="pillar-value-item">Chính trực</div>
+                  <div class="pillar-value-item">Trách nhiệm</div>
+                  <div class="pillar-value-item">Tốc độ</div>
+                  <div class="pillar-value-item">Cải tiến không ngừng</div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--left">
+              <div class="pf-pages">04<span>•</span>05</div>
+              <div class="pf-sep"></div>
+              <div class="pf-company">
+                <strong>{{ company.name|upper }}</strong>
+                Tầm nhìn &amp; Định hướng
+              </div>
+              <div class="pf-line"></div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 05: SƠ ĐỒ TỔ CHỨC ==================== -->
+        <section class="page" aria-label="Trang 5 - Sơ đồ tổ chức">
+          <div class="page-in">
+            <div class="top-stripe-bar top-stripe-bar--right"></div>
+
+            <div class="photo org-banner">
+              <img src="{% static 'images/service_tuvan_thietke.png' %}" alt="Đội ngũ tư vấn thiết kế Việt Dream">
+            </div>
+
+            <div class="photo org-side-photo">
+              <img src="{% static 'images/tubaochay.jpg' %}" alt="Tủ trung tâm báo cháy">
+            </div>
+
+            <div class="org-content">
+              <h3>Sơ đồ tổ chức</h3>
+              <p>Với đội ngũ kỹ sư, cán bộ kỹ thuật và nhân viên giàu nhiệt huyết, tinh thần trách nhiệm cao và am hiểu sâu sắc quy chuẩn PCCC, Việt Dream tổ chức bộ máy gọn nhẹ, phối hợp đồng bộ từ khâu tư vấn đến thi công và nghiệm thu.</p>
+              <p>Chúng tôi không ngừng bồi dưỡng chuyên môn, cập nhật tiêu chuẩn mới để đáp ứng tốt nhất yêu cầu của các dự án dân dụng, thương mại và công nghiệp trên cả nước.</p>
+
+              <div class="org-chart" aria-label="Sơ đồ cơ cấu tổ chức">
+                <div class="org-director">Giám đốc</div>
+                <div class="org-stem"></div>
+                <div class="org-branch-bar"></div>
+                <div class="org-depts">
+                  <div class="org-dept">Phòng<br>Kinh doanh</div>
+                  <div class="org-dept">Phòng<br>Tư vấn<br>Thiết kế</div>
+                  <div class="org-dept">Phòng<br>Thi công</div>
+                  <div class="org-dept">Phòng<br>Tài chính<br>Kế toán</div>
+                  <div class="org-dept">Phòng<br>Hành chính<br>Nhân sự</div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--right">
+              <div class="pf-line"></div>
+              <div class="pf-pill">
+                <span class="pf-pill-tag">Company Profile</span>
+                <span class="pf-pill-phone">{{ company.hotline_main }}</span>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 06: HỒ SƠ PHÁP LÝ (1) ==================== -->
+        <section class="page" aria-label="Trang 6 - Hồ sơ pháp lý">
+          <div class="page-in">
+            <div class="legal-bg-left"></div>
+
+            <h2 class="legal-title">Hồ sơ <span>pháp lý</span></h2>
+            <p class="legal-note">Khung tài liệu sẵn sàng thay thế bằng bản scan gốc có dấu đỏ của doanh nghiệp.</p>
+
+            <!-- Document 1 -->
+            <div class="doc-frame" style="left: 48px; top: 380px; width: 392px; height: 540px;">
+              <div>
+                <div class="doc-frame-head">
+                  <div class="gov">Cộng hòa xã hội chủ nghĩa Việt Nam<br>Sở Kế hoạch và Đầu tư TP. Hà Nội</div>
+                  <div class="doc-name">Giấy chứng nhận<br>đăng ký doanh nghiệp</div>
+                </div>
+                <div class="doc-lines">
+                  <div class="doc-line"></div>
+                  <div class="doc-line mid"></div>
+                  <div class="doc-line"></div>
+                  <div class="doc-line short"></div>
+                  <div class="doc-line"></div>
+                  <div class="doc-line mid"></div>
+                </div>
+                <p style="font-size: 12px; color: #4c5a6a; line-height: 1.55;">
+                  <strong>Tên doanh nghiệp:</strong> {{ company.name }}<br>
+                  <strong>Địa chỉ:</strong> {{ company.hq }}
+                </p>
+              </div>
+              <div class="doc-placeholder-tag">
+                <i class="fa-regular fa-file-image"></i>
+                Vị trí gắn bản scan Giấy ĐKKD
+              </div>
+            </div>
+
+            <!-- Document 2 -->
+            <div class="doc-frame doc-frame--navy" style="left: 422px; top: 108px; width: 332px; height: 470px;">
+              <div>
+                <div class="doc-frame-head">
+                  <div class="gov">Chứng chỉ năng lực</div>
+                  <div class="doc-name">Chứng chỉ hành nghề<br>tư vấn thiết kế PCCC</div>
+                </div>
+                <div class="doc-lines">
+                  <div class="doc-line mid"></div>
+                  <div class="doc-line"></div>
+                  <div class="doc-line short"></div>
+                  <div class="doc-line"></div>
+                </div>
+              </div>
+              <div class="doc-placeholder-tag">
+                <i class="fa-regular fa-id-card"></i>
+                Vị trí gắn bản scan chứng chỉ
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--left pf-footer--on-photo">
+              <div class="pf-pages">06<span>•</span>07</div>
+              <div class="pf-sep"></div>
+              <div class="pf-company">
+                <strong>{{ company.name|upper }}</strong>
+                Hồ sơ pháp lý
+              </div>
+              <div class="pf-line"></div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 07: HỒ SƠ PHÁP LÝ (2) ==================== -->
+        <section class="page" aria-label="Trang 7 - Giấy xác nhận PCCC & Ngành nghề">
+          <div class="page-in">
+            <div class="legal-bg-right"></div>
+
+            <!-- Document 3 -->
+            <div class="doc-frame doc-frame--navy" style="left: 344px; top: 96px; width: 400px; height: 520px;">
+              <div>
+                <div class="doc-frame-head">
+                  <div class="gov">Phòng Cảnh sát PCCC &amp; CNCH</div>
+                  <div class="doc-name">Danh mục ngành nghề<br>kinh doanh dịch vụ PCCC</div>
+                </div>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 38px;">STT</th>
+                      <th>Ngành, nghề kinh doanh PCCC</th>
+                      <th style="width: 58px;">Mã</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Tư vấn thiết kế, tư vấn giám sát về PCCC</td>
+                      <td>7110</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Thi công, lắp đặt hệ thống PCCC</td>
+                      <td>4329</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Kinh doanh phương tiện, thiết bị PCCC</td>
+                      <td>4659</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="doc-placeholder-tag">
+                <i class="fa-solid fa-stamp"></i>
+                Vị trí gắn bản scan phụ lục kèm theo
+              </div>
+            </div>
+
+            <!-- Document 4 -->
+            <div class="doc-frame" style="left: 48px; top: 416px; width: 392px; height: 526px;">
+              <div>
+                <div class="doc-frame-head">
+                  <div class="gov">Cục / Phòng Cảnh sát PCCC &amp; CNCH</div>
+                  <div class="doc-name">Giấy xác nhận đủ điều kiện<br>kinh doanh dịch vụ PCCC</div>
+                </div>
+                <div class="doc-lines">
+                  <div class="doc-line"></div>
+                  <div class="doc-line mid"></div>
+                  <div class="doc-line"></div>
+                  <div class="doc-line short"></div>
+                  <div class="doc-line"></div>
+                  <div class="doc-line mid"></div>
+                </div>
+                <p style="font-size: 12px; color: #4c5a6a; line-height: 1.55;">
+                  <strong>Cơ sở được xác nhận:</strong><br>{{ company.name }}
+                </p>
+              </div>
+              <div class="doc-placeholder-tag">
+                <i class="fa-solid fa-shield-halved"></i>
+                Vị trí gắn bản scan Giấy xác nhận PCCC
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--right pf-footer--on-photo">
+              <div class="pf-line"></div>
+              <div class="pf-pill">
+                <span class="pf-pill-tag">Company Profile</span>
+                <span class="pf-pill-phone">{{ company.hotline_main }}</span>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 08: NĂNG LỰC CÔNG TY (1) ==================== -->
+        <section class="page" aria-label="Trang 8 - Năng lực kỹ thuật & bảo trì">
+          <div class="page-in">
+            <div class="photo cap-hero-left">
+              <img src="{% static 'images/service_thicong_lapdat.png' %}" alt="Thi công lắp đặt hệ thống PCCC">
+            </div>
+            <div class="cap-ribbon-left">NĂNG LỰC</div>
+
+            <div class="cap-card">
+              <div class="cap-card-badge">
+                <img src="{% static 'images/logo.png' %}" alt="Việt Dream">
+              </div>
+              <div>
+                <h3>Năng lực kỹ thuật</h3>
+                <ul>
+                  <li>Khảo sát công trình, lập phương án thiết kế cho nhà xưởng, chung cư, khách sạn, TTTM và văn phòng.</li>
+                  <li>Thiết kế hệ thống báo cháy tự động, chữa cháy Sprinkler và tạo áp hút khói (TAHK) theo TCVN hiện hành.</li>
+                  <li>Tư vấn thủ tục pháp lý, hoàn thiện hồ sơ thẩm duyệt và tổ chức nghiệm thu an toàn PCCC.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cap-lower">
+              <h3>Năng lực bảo hành &amp; bảo trì</h3>
+              <ul>
+                <li>Kiểm tra định kỳ tủ trung tâm báo cháy, tín hiệu các đầu báo khói và đầu báo nhiệt.</li>
+                <li>Bảo dưỡng cụm máy bơm chữa cháy, kiểm tra áp suất đường ống và hệ thống van báo động.</li>
+                <li>Nạp lại bình chữa cháy bột, khí CO2 đã hết hạn; sẵn sàng vật tư thay thế khi phát sinh sự cố.</li>
+                <li>Cam kết phản hồi nhanh chóng, đảm bảo hệ thống PCCC hoạt động liên tục và ổn định cho công trình.</li>
+              </ul>
+
+              <div class="cap-site-photos" style="margin-top: 26px; height: 170px;">
+                <img src="{% static 'images/service_baoduong_dinhy.png' %}" alt="Bảo dưỡng hệ thống PCCC định kỳ">
+                <img src="{% static 'images/aeon_hadong_2.jpg' %}" alt="Thi công cải tạo PCCC thực tế">
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--left">
+              <div class="pf-pages">08<span>•</span>09</div>
+              <div class="pf-sep"></div>
+              <div class="pf-company">
+                <strong>{{ company.name|upper }}</strong>
+                Năng lực công ty
+              </div>
+              <div class="pf-line"></div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 09: NĂNG LỰC CÔNG TY (2) ==================== -->
+        <section class="page" aria-label="Trang 9 - Năng lực thiết bị & số liệu">
+          <div class="page-in">
+            <div class="photo cap-hero-right">
+              <img src="{% static 'images/hethongbom.jpg' %}" alt="Cụm bơm và thiết bị phòng cháy chữa cháy">
+            </div>
+            <div class="cap-ribbon-right">CÔNG TY</div>
+
+            <div class="cap-card">
+              <div class="cap-card-badge">
+                <img src="{% static 'images/logo.png' %}" alt="Việt Dream">
+              </div>
+              <div>
+                <h3>Năng lực thiết bị</h3>
+                <ul>
+                  <li>Cung cấp hơn <strong>60+ dòng sản phẩm</strong> PCCC đạt chuẩn cho công trình dân dụng và công nghiệp.</li>
+                  <li>Hệ thống bơm chữa cháy, tủ trung tâm báo cháy, đầu phun Sprinkler, hệ thống chữa cháy tự động.</li>
+                  <li>Đồng bộ thiết bị, phụ kiện đấu nối và hồ sơ kiểm định chất lượng theo quy định.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cap-lower">
+              <h3>Năng lực triển khai</h3>
+              <p style="font-size: 13.5px; line-height: 1.62; color: #162436; text-align: justify;">
+                Với vai trò nhà thầu độc lập hoặc đơn vị tư vấn thiết kế chuyên biệt, Việt Dream đã hoàn thiện nhiều dự án quy mô lớn từ khách sạn, chung cư cao tầng, trung tâm thương mại đến khu công nghiệp trên toàn quốc.
+              </p>
+
+              <div class="cap-stats-grid">
+                {% for stat in stats %}
+                <div class="cap-stat">
+                  <b>{{ stat.value }}</b>
+                  <span>{{ stat.label }}</span>
+                </div>
+                {% endfor %}
+              </div>
+
+              <div class="cap-site-photos" style="height: 130px; margin-top: 18px;">
+                <img src="{% static 'images/hethongchuachay.jpg' %}" alt="Hệ thống chữa cháy đồng bộ">
+                <img src="{% static 'images/tubaochay.jpg' %}" alt="Tủ trung tâm báo cháy">
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--right">
+              <div class="pf-line"></div>
+              <div class="pf-pill">
+                <span class="pf-pill-tag">Company Profile</span>
+                <span class="pf-pill-phone">{{ company.hotline_main }}</span>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 10: DỰ ÁN TIÊU BIỂU ==================== -->
+        <section class="page" aria-label="Trang 10 - Dự án tiêu biểu">
+          <div class="page-in">
+            <div class="top-stripe-bar">
+              <h2 class="top-stripe-title">Dự án <span style="color: var(--brand-orange);">tiêu biểu</span></h2>
+            </div>
+
+            <div class="projects-grid">
+              {% for p in featured_projects %}
+              <a href="{% url 'project_detail' p.slug %}" class="proj-card" target="_blank" rel="noopener">
+                <div class="proj-thumb">
+                  <img src="{% static p.image %}" alt="{{ p.name }}">
+                </div>
+                <div class="proj-meta">
+                  <div class="proj-name">{{ p.name }}</div>
+                  <div class="proj-sub">{{ p.category }} • {{ p.year }}</div>
+                </div>
+              </a>
+              {% endfor %}
+            </div>
+
+            <footer class="pf-footer pf-footer--left">
+              <div class="pf-pages">10<span>•</span>11</div>
+              <div class="pf-sep"></div>
+              <div class="pf-company">
+                <strong>{{ company.name|upper }}</strong>
+                Dự án tiêu biểu ({{ total_projects }} dự án cập nhật)
+              </div>
+              <div class="pf-line"></div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 11: HÌNH ẢNH THI CÔNG & ĐỐI TÁC ==================== -->
+        <section class="page" aria-label="Trang 11 - Hình ảnh thi công và đối tác">
+          <div class="page-in">
+            <div class="top-stripe-bar top-stripe-bar--right">
+              <h2 class="top-stripe-title">Hình ảnh <span style="color: var(--brand-orange);">thi công</span></h2>
+            </div>
+
+            <div class="gallery-wrap">
+              <div class="gal-row-2">
+                <div class="gal-item"><img src="{% static 'images/aeon_hadong_2.jpg' %}" alt="Thi công hệ thống PCCC tại AEON Mall Hà Đông"></div>
+                <div class="gal-item"><img src="{% static 'images/aeon_hadong_3.jpg' %}" alt="Cải tạo đầu phun Sprinkler và báo cháy"></div>
+              </div>
+              <div class="gal-row-2">
+                <div class="gal-item"><img src="{% static 'images/muongthanh_2.jpg' %}" alt="Dự án Khách sạn Mường Thanh Xala"></div>
+                <div class="gal-item"><img src="{% static 'images/nhom_vietdung_2.jpg' %}" alt="Nhà máy Công ty cổ phần nhôm Việt Dũng"></div>
+              </div>
+              <div class="gal-row-3">
+                <div class="gal-item"><img src="{% static 'images/cc_yenbinh_2.jpg' %}" alt="Nhà ở cao tầng KĐT Yên Bình"></div>
+                <div class="gal-item"><img src="{% static 'images/project_oxh_041.jpg' %}" alt="Nhà ở xã hội cao tầng OXH-04"></div>
+                <div class="gal-item"><img src="{% static 'images/project_co_linh_2.jpg' %}" alt="Dự án Nhà ở xã hội CT1 Cổ Linh"></div>
+              </div>
+            </div>
+
+            <div class="partners-strip">
+              <h4>Được tin dùng bởi</h4>
+              <div class="partners-mini-grid">
+                {% for partner in partners %}
+                <div class="partner-mini">
+                  <img src="{% static partner.logo %}" alt="{{ partner.name }}">
+                  <span>{{ partner.name }}</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <footer class="pf-footer pf-footer--right">
+              <div class="pf-line"></div>
+              <div class="pf-pill">
+                <span class="pf-pill-tag">Company Profile</span>
+                <span class="pf-pill-phone">{{ company.hotline_main }}</span>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== TRANG 12: BÌA SAU ==================== -->
+        <section class="page" data-density="hard" aria-label="Bìa sau - Liên hệ">
+          <div class="page-in">
+            <div class="back-chevron" aria-hidden="true"></div>
+
+            <div class="back-logo">
+              <img src="{% static 'images/logo.png' %}" alt="Logo {{ company.name }}">
+            </div>
+
+            <h2 class="back-name">{{ company.name|upper }}</h2>
+
+            <div class="photo back-hero">
+              <img src="{% static 'images/hethongchuachay.jpg' %}" alt="Hệ thống phòng cháy chữa cháy Việt Dream">
+            </div>
+
+            <div class="back-contact">
+              <div class="back-contact-tab">Liên hệ</div>
+              <div class="back-contact-list">
+                <div><strong>Trụ sở chính:</strong> {{ company.hq }}</div>
+                <div><strong>Chi nhánh:</strong> {{ company.branch }}</div>
+                <div><strong>Hotline:</strong> <a href="tel:0917032888">{{ company.hotline_main }}</a> – <a href="tel:0936810103">{{ company.hotline_sub }}</a></div>
+                <div><strong>Email:</strong> <a href="mailto:{{ company.email }}">{{ company.email }}</a></div>
+                <div><strong>Website:</strong> {{ company.website }}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <button type="button" class="side-arrow side-arrow--next" id="sideNext" aria-label="Trang sau">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </main>
+
+  <!-- Bottom floating pagination pill -->
+  <nav class="viewer-controls" aria-label="Điều hướng trang">
+    <button type="button" class="ctrl-btn" id="ctrlFirst" aria-label="Về trang đầu">
+      <i class="fa-solid fa-angles-left"></i>
+    </button>
+    <button type="button" class="ctrl-btn" id="ctrlPrev" aria-label="Trang trước">
+      <i class="fa-solid fa-angle-left"></i>
+    </button>
+    <span class="ctrl-indicator" id="pageIndicator">01 / 12</span>
+    <button type="button" class="ctrl-btn" id="ctrlNext" aria-label="Trang sau">
+      <i class="fa-solid fa-angle-right"></i>
+    </button>
+    <button type="button" class="ctrl-btn" id="ctrlLast" aria-label="Đến trang cuối">
+      <i class="fa-solid fa-angles-right"></i>
+    </button>
+    <span class="ctrl-sep"></span>
+    <button type="button" class="ctrl-btn" id="tocCtrlBtn" aria-label="Mở mục lục">
+      <i class="fa-solid fa-list-ul"></i>
+    </button>
+  </nav>
+
+  <!-- Table of contents modal -->
+  <div class="toc-backdrop" id="tocBackdrop" aria-hidden="true">
+    <div class="toc-dialog" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+      <div class="toc-head">
+        <h2 id="tocTitle">Mục lục Hồ sơ năng lực</h2>
+        <button type="button" class="toc-close" id="tocClose" aria-label="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="toc-grid">
+        <button type="button" class="toc-item" data-page="0"><span class="toc-num">Trang 01</span><span class="toc-label">Bìa trước</span></button>
+        <button type="button" class="toc-item" data-page="1"><span class="toc-num">Trang 02</span><span class="toc-label">Thư ngỏ</span></button>
+        <button type="button" class="toc-item" data-page="2"><span class="toc-num">Trang 03</span><span class="toc-label">Thông tin công ty</span></button>
+        <button type="button" class="toc-item" data-page="3"><span class="toc-num">Trang 04</span><span class="toc-label">Tầm nhìn, Sứ mệnh, Giá trị cốt lõi</span></button>
+        <button type="button" class="toc-item" data-page="4"><span class="toc-num">Trang 05</span><span class="toc-label">Sơ đồ tổ chức</span></button>
+        <button type="button" class="toc-item" data-page="5"><span class="toc-num">Trang 06</span><span class="toc-label">Hồ sơ pháp lý (1)</span></button>
+        <button type="button" class="toc-item" data-page="6"><span class="toc-num">Trang 07</span><span class="toc-label">Hồ sơ pháp lý (2)</span></button>
+        <button type="button" class="toc-item" data-page="7"><span class="toc-num">Trang 08</span><span class="toc-label">Năng lực kỹ thuật &amp; bảo trì</span></button>
+        <button type="button" class="toc-item" data-page="8"><span class="toc-num">Trang 09</span><span class="toc-label">Năng lực thiết bị &amp; số liệu</span></button>
+        <button type="button" class="toc-item" data-page="9"><span class="toc-num">Trang 10</span><span class="toc-label">Dự án tiêu biểu</span></button>
+        <button type="button" class="toc-item" data-page="10"><span class="toc-num">Trang 11</span><span class="toc-label">Hình ảnh thi công &amp; Đối tác</span></button>
+        <button type="button" class="toc-item" data-page="11"><span class="toc-num">Trang 12</span><span class="toc-label">Bìa sau — Liên hệ</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script src="{% static 'js/profile.js' %}"></script>
+</body>
+</html>

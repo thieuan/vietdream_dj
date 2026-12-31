@@ -7,7 +7,7 @@
     <title>{% block title %}Việt Dream - Chuyên gia Phòng cháy chữa cháy{% endblock %}</title>
     <meta name="description" content="Công ty TNHH Việt Dream cung cấp dịch vụ thiết kế, thi công giải pháp phòng cháy chữa cháy chuyên nghiệp cho công trình.">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
@@ -23,7 +23,7 @@
                 <ul class="nav-menu">
                     <li><a href="{% url 'home' %}" class="nav-link">Trang Chủ</a></li>
                     <li><a href="{% url 'about' %}" class="nav-link">Giới Thiệu</a></li>
-                    <li><a href="{% url 'services' %}" class="nav-link">Dịch Vụ PCCC</a></li>
+                    <li><a href="{% url 'services' %}" class="nav-link">Dịch Vụ</a></li>
                     <li><a href="{% url 'projects' %}" class="nav-link">Dự Án</a></li>
                     <li><a href="{% url 'news' %}" class="nav-link">Tin Tức</a></li>
                     <li><a href="{% url 'contact' %}" class="btn-contact">Liên Hệ</a></li>
@@ -50,7 +50,7 @@
                 </a>
                 <div class="profile-download mt-4">
                     <p class="font-weight-600 mb-2">Hồ sơ năng lực:</p>
-                    <a href="#" class="btn-download"><i class="fa-solid fa-link"></i> DOWNLOAD <i class="fa-solid fa-download"></i></a>
+                    <a href="{% url 'profile' %}" class="btn-download"><i class="fa-solid fa-book-open"></i> XEM &amp; TẢI <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
             

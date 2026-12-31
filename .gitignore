@@ -24,3 +24,12 @@ staticfiles/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# AI Agents & Skills
+.agents/
+.taste-skill/
+mattpocock/
+swe-agents/
+
+# Local raw assets / reference data
+data/

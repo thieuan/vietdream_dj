@@ -1,23 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    /* Khối màu chủ đạo */
-    --primary: #C11D2D;
-    /* Đỏ tín hiệu PCCC từ Logo */
-    --primary-dark: #A81825;
-    --secondary: #1F3682;
-    /* Xanh Navy cho sự tin cậy từ Logo */
-    --secondary-light: #457B9D;
+    /* Khối màu chủ đạo đồng bộ theo Logo mới */
+    --primary: #EE731C;
+    /* Cam thương hiệu từ Logo */
+    --primary-dark: #D65E0B;
+    --secondary: #0F3B6C;
+    /* Xanh Navy từ Logo */
+    --secondary-light: #2E649E;
 
     /* Màu nền & chữ */
     --bg-light: #F8F9FA;
     --bg-white: #FFFFFF;
-    --text-dark: #2B2D42;
-    --text-gray: #6C757D;
+    --text-dark: #162436;
+    --text-gray: #5A6778;
     --text-light: #EDF2F4;
 
     /* Thông số hệ thống */
-    --font-main: 'Inter', sans-serif;
+    --font-main: 'Be Vietnam Pro', sans-serif;
     --transition: all 0.3s ease;
     --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -161,14 +161,14 @@ img {
     padding: 10px 24px;
     border-radius: 50px;
     font-weight: 600;
-    box-shadow: 0 4px 6px rgba(230, 57, 70, 0.3);
+    box-shadow: 0 4px 6px rgba(238, 115, 28, 0.28);
 }
 
 .btn-contact:hover {
     background-color: var(--primary-dark);
     color: var(--bg-white);
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(230, 57, 70, 0.4);
+    box-shadow: 0 6px 12px rgba(238, 115, 28, 0.38);
 }
 
 .hamburger {
@@ -208,12 +208,12 @@ img {
 .btn-primary {
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: white;
-    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+    box-shadow: 0 4px 15px rgba(238, 115, 28, 0.28);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(230, 57, 70, 0.4);
+    box-shadow: 0 8px 20px rgba(238, 115, 28, 0.38);
 }
 
 .btn-outline {
@@ -553,6 +553,7 @@ img {
     align-items: center;
     gap: 50px;
 }
+
 .why-container.reverse {
     flex-direction: row-reverse;
 }
@@ -1189,7 +1190,8 @@ img {
     }
 
     .product-carousel-wrapper {
-        overflow: hidden; /* clip hai bên ngoài viewport */
+        overflow: hidden;
+        /* clip hai bên ngoài viewport */
         padding: 0;
     }
 
@@ -1395,7 +1397,8 @@ img {
 
 .hero-slider-track {
     display: flex;
-    width: 300%; /* 3 slides */
+    width: 300%;
+    /* 3 slides */
     height: 100%;
     transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
 }
@@ -1427,12 +1430,10 @@ img {
 .hero-slide-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to right,
-        rgba(15, 30, 80, 0.78) 0%,
-        rgba(15, 30, 80, 0.45) 55%,
-        rgba(0,0,0,0.10) 100%
-    );
+    background: linear-gradient(to right,
+            rgba(15, 30, 80, 0.78) 0%,
+            rgba(15, 30, 80, 0.45) 55%,
+            rgba(0, 0, 0, 0.10) 100%);
 }
 
 /* Content text on top of image */
@@ -1482,7 +1483,7 @@ img {
     font-size: 16px;
     line-height: 1.7;
     margin-bottom: 30px;
-    color: rgba(255,255,255,0.85);
+    color: rgba(255, 255, 255, 0.85);
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.7s ease 0.4s, transform 0.7s ease 0.4s;
@@ -1529,8 +1530,8 @@ img {
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-    background: rgba(255,255,255,0.15);
-    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.4);
     color: white;
     width: 52px;
     height: 52px;
@@ -1549,8 +1550,13 @@ img {
     border-color: var(--primary);
 }
 
-.hero-arrow-prev { left: 30px; }
-.hero-arrow-next { right: 30px; }
+.hero-arrow-prev {
+    left: 30px;
+}
+
+.hero-arrow-next {
+    right: 30px;
+}
 
 /* === Dots === */
 .hero-dots-bar {
@@ -1567,8 +1573,8 @@ img {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.4);
-    border: 2px solid rgba(255,255,255,0.6);
+    background: rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.6);
     cursor: pointer;
     transition: 0.3s;
 }
@@ -1581,16 +1587,33 @@ img {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .hero-slider-section { height: 75vh; }
-    .hero-slide-text h1 { font-size: 30px; }
-    .hero-label { font-size: 11px; }
-    .hero-btn { padding: 12px 22px; font-size: 13px; }
+    .hero-slider-section {
+        height: 75vh;
+    }
+
+    .hero-slide-text h1 {
+        font-size: 30px;
+    }
+
+    .hero-label {
+        font-size: 11px;
+    }
+
+    .hero-btn {
+        padding: 12px 22px;
+        font-size: 13px;
+    }
 
     /* Ẩn nút prev/next trên mobile để không che content */
-    .hero-arrow { display: none; }
+    .hero-arrow {
+        display: none;
+    }
 
     /* Dots to hơn trên mobile để dễ bấm */
-    .hero-dot { width: 12px; height: 12px; }
+    .hero-dot {
+        width: 12px;
+        height: 12px;
+    }
 }
 
 /* --- Floating Zalo Button --- */
@@ -1647,7 +1670,8 @@ img {
 .zalo-float-pulse {
     position: absolute;
     top: 50%;
-    left: 26px; /* Căn giữa với vị trí của icon */
+    left: 26px;
+    /* Căn giữa với vị trí của icon */
     transform: translate(-50%, -50%);
     width: 44px;
     height: 44px;
@@ -1663,6 +1687,7 @@ img {
         transform: translate(-50%, -50%) scale(0.9);
         opacity: 1;
     }
+
     100% {
         transform: translate(-50%, -50%) scale(1.7);
         opacity: 0;
@@ -1693,10 +1718,12 @@ img {
     }
 
     .zalo-float-text {
-        display: none; /* Ẩn text trên màn hình nhỏ */
+        display: none;
+        /* Ẩn text trên màn hình nhỏ */
     }
-    
+
     .zalo-float-pulse {
-        left: 50%; /* Căn giữa pulse cho nút hình tròn */
+        left: 50%;
+        /* Căn giữa pulse cho nút hình tròn */
     }
-}
+}

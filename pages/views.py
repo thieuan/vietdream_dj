@@ -8,7 +8,7 @@ PROJECTS = {
         'name': 'Khách Sạn Mường Thanh Xala',
         'category': 'Khách Sạn',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC và TAHK cho khách sạn cao cấp 15 tầng.',
         'location': 'Số 66 Phúc La, Phường Hà Đông, TP Hà Nội',
         'client': 'Khách sạn Mường Thanh Xala – chi nhánh Công ty Cổ phần Tập đoàn Mường Thanh',
@@ -67,7 +67,7 @@ PROJECTS = {
         'name': 'Nhà ở cao tầng TT-01 thuộc dự án Khu đô thị Yên Bình',
         'category': 'Chung Cư',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC và TAHK cho tòa nhà 20 tầng.',
         'location': 'Ô đất ký hiệu TT-01 thuộc KĐT Yên Bình, phường Vạn Xuân, Tỉnh Thái Nguyên',
         'client': 'Công ty Cổ phần phát triển đô thị Yên Bình',
@@ -125,7 +125,7 @@ PROJECTS = {
         'name': 'Nhà ở cao tầng TT-03 thuộc dự án Khu đô thị Yên Bình',
         'category': 'Chung Cư',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC và TAHK cho tòa nhà 20 tầng.',
         'location': 'Ô đất ký hiệu TT-03 thuộc KĐT Yên Bình, phường Vạn Xuân, Tỉnh Thái Nguyên',
         'client': 'Công ty Cổ phần phát triển đô thị Yên Bình',
@@ -183,7 +183,7 @@ PROJECTS = {
         'name': 'Nhà máy Công ty cổ phần nhôm Việt Dũng',
         'category': 'Khu Công Nghiệp',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC và TAHK cho nhà xưởng.',
         'location': 'KCN Quang Minh, TP Hà Nội',
         'client': 'Công ty cổ phần nhôm Việt Dũng',
@@ -241,7 +241,7 @@ PROJECTS = {
         'name': 'Tòa nhà thương mại - Văn phòng thuộc dự án Trung tâm thương mại - văn phòng chung cư cao tầng Hesco',
         'category': 'Tòa nhà cao tầng',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC và TAHK cho tòa nhà thương mại - văn phòng.',
         'location': 'Số 135, Trần Phú, Quận Hà Đông, TP. Hà Nội',
         'client': 'Công ty thiết bị Thủy Lợi',
@@ -299,7 +299,7 @@ PROJECTS = {
         'name': 'Nhà ở xã hội cao tầng OXH-01 thuộc KĐT và NOXH Vân Trung, Huyện Việt Yên (Nay là phường Nếnh, tỉnh Bắc Ninh)',
         'category': 'Tòa nhà cao tầng',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC cho tòa nhà chung cư.',
         'location': 'Phường Nếnh, tỉnh Bắc Ninh',
         'client': 'Công ty Cổ phần Đầu tư và phát triển đô thị HMS',
@@ -355,7 +355,7 @@ PROJECTS = {
         'name': 'Nhà ở xã hội cao tầng OXH-04 thuộc KĐT và NOXH Vân Trung, Huyện Việt Yên (Nay là phường Nếnh, tỉnh Bắc Ninh)',
         'category': 'Tòa nhà cao tầng',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC cho tòa nhà chung cư.',
         'location': 'Phường Nếnh, tỉnh Bắc Ninh',
         'client': 'Công ty Cổ phần Đầu tư và phát triển đô thị HMS',
@@ -413,7 +413,7 @@ PROJECTS = {
         'name': 'Khách sạn Hà Nam Palace, Phủ Lý, Hà Nam',
         'category': 'Khách sạn',
         'category_icon': 'fa-hotel',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Tư vấn, thiết kế, thi công & nghiệm thu hệ thống PCCC cho khách sạn.',
         'location': 'Phủ Lý, tỉnh Hà Nam',
         'client': 'Hà nam Palace',
@@ -469,7 +469,7 @@ PROJECTS = {
         'name': 'TTTM AEON MALL HÀ ĐÔNG',
         'category': 'Trung Tâm Thương Mại',
         'category_icon': 'fa-store',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Thi công cải tạo hệ thống PCCC các gian hàng.',
         'location': 'Phường Dương Nội, Quận Hà Đông, Hà Nội',
         'client': 'AEON MALL Việt Nam',
@@ -528,7 +528,7 @@ PROJECTS = {
         'name': 'Nhà ở xã hội tại ô đất CT thuộc ô quy hoạch CT1 Cổ Linh',
         'category': 'Chung Cư',
         'category_icon': 'fa-building',
-        'category_color': '#1a3a5c',
+        'category_color': '#0F3B6C',
         'short_desc': 'Thiết kế bản vẽ thi công hệ thống PCCC & tổng thể cho dự án NOXH quy mô 16 tầng nổi, 02 tầng hầm.',
         'location': 'Phường Long Biên, TP. Hà Nội',
         'client': 'Công ty Cổ phần Cổ Linh',
@@ -603,3 +603,67 @@ def news(request):
 
 def contact(request):
     return render(request, 'pages/contact.html')
+
+def profile(request):
+    featured_slugs = [
+        'khach-san-muong-thanh-xala',
+        'khu-do-thi-yen-binh',
+        'nhom_viet_dung',
+        'chung_cu_hesco',
+        'oxh_01',
+        'aeon_mall_hadong',
+        'hanam_palace',
+        'nha-o-xa-hoi-ct1-co-linh',
+    ]
+    featured_projects = []
+    for slug in featured_slugs:
+        proj = PROJECTS.get(slug)
+        if proj:
+            featured_projects.append({
+                'slug': proj['slug'],
+                'name': proj['name'],
+                'category': proj['category'],
+                'location': proj['location'],
+                'year': proj['year'],
+                'scale': proj['scale'],
+                'image': proj['images'][0]['src'] if proj.get('images') else 'images/hero1.jpg',
+            })
+
+    partners = [
+        {'name': 'AEON', 'logo': 'images/logos/aeon.com.vn.png'},
+        {'name': 'Highlands', 'logo': 'images/logos/highlandscoffee.com.vn.png'},
+        {'name': 'Uniqlo', 'logo': 'images/logos/uniqlo.com.png'},
+        {'name': 'ACE', 'logo': 'images/logos/acehardware.com.png'},
+        {'name': 'Mường Thanh', 'logo': 'images/logos/muongthanh.png'},
+        {'name': 'Yên Bình', 'logo': 'images/logos/yenbinh.com.vn.png'},
+        {'name': 'Hesco', 'logo': 'images/logos/hesco.com.vn.png'},
+        {'name': 'XMC', 'logo': 'images/logos/xmc.png'},
+        {'name': 'Paris Gâteaux', 'logo': 'images/logos/parisgateaux.vn.png'},
+        {'name': 'Pizza 4P\'s', 'logo': 'images/logos/pizza4ps.com.png'},
+        {'name': 'New School', 'logo': 'images/logos/newschool.png'},
+        {'name': 'Dewey', 'logo': 'images/logos/thedeweyschools.edu.vn.png'},
+    ]
+
+    context = {
+        'company': {
+            'name': 'Công ty TNHH Việt Dream',
+            'short_name': 'VIỆT DREAM',
+            'tagline': 'Kiến tạo giấc mơ',
+            'hq': 'Khu Đô Thị Dương Nội, Hà Đông, Hà Nội',
+            'branch': 'Số 02, LK47, Cổng Đồng, Dương Nội, Hà Nội',
+            'hotline_main': '0917 032 888',
+            'hotline_sub': '0936 810 103',
+            'email': 'vietdreamfire@gmail.com',
+            'website': 'vietdream.vn',
+        },
+        'stats': [
+            {'value': '10+', 'label': 'Năm kinh nghiệm'},
+            {'value': '60+', 'label': 'Dòng sản phẩm'},
+            {'value': '500', 'label': 'Kỹ sư giàu kinh nghiệm'},
+            {'value': '200+', 'label': 'Dự án toàn quốc'},
+        ],
+        'featured_projects': featured_projects,
+        'total_projects': len(PROJECTS),
+        'partners': partners,
+    }
+    return render(request, 'pages/profile.html', context)

@@ -1,6 +1,5 @@
 (function () {
   const bookEl = document.getElementById('book');
-  const stageEl = document.getElementById('stage');
   const pages = bookEl ? bookEl.querySelectorAll('.page') : [];
   const totalPages = pages.length;
 
@@ -25,10 +24,10 @@
   }
 
   let flip = null;
-  let currentIndex = 0;
+  let lastScale = 0;
+  let lastViewportW = window.innerWidth;
 
   function updateUI(index) {
-    currentIndex = index;
     const isPortrait = flip ? flip.getOrientation() === 'portrait' : window.innerWidth < 768;
 
     let label = '';
@@ -41,7 +40,7 @@
     if (indicator) indicator.textContent = label;
 
     const atStart = index <= 0;
-    const atEnd = isPortrait ? index >= totalPages - 1 : index >= totalPages - 1;
+    const atEnd = index >= totalPages - 1;
     prevBtns.forEach(b => { if (b) b.disabled = atStart; });
     nextBtns.forEach(b => { if (b) b.disabled = atEnd; });
     if (firstBtn) firstBtn.disabled = atStart;
@@ -53,12 +52,26 @@
     });
   }
 
-  function applyScale() {
+  function applyScale(force) {
     if (!flip) return;
     const r = flip.getBoundsRect();
-    if (r && r.pageWidth) {
-      bookEl.style.setProperty('--s', (r.pageWidth / 794).toFixed(4));
+    if (!r || !r.pageWidth) return;
+    const nextScale = Number((r.pageWidth / 794).toFixed(4));
+    // Skip redundant --s writes that trigger full-book repaints on mobile
+    if (force || Math.abs(nextScale - lastScale) > 0.002) {
+      lastScale = nextScale;
+      bookEl.style.setProperty('--s', String(nextScale));
     }
+  }
+
+  // Pre-decode images in the background so pages don't blink white mid-flip
+  function warmImages() {
+    const imgs = bookEl.querySelectorAll('img');
+    imgs.forEach(img => {
+      if (img.decode && img.complete) {
+        img.decode().catch(() => {});
+      }
+    });
   }
 
   function initFlip() {
@@ -76,9 +89,10 @@
       showCover: true,
       usePortrait: true,
       autoSize: true,
-      maxShadowOpacity: 0.45,
+      drawShadow: !isMobile,
+      maxShadowOpacity: isMobile ? 0 : 0.35,
       mobileScrollSupport: false,
-      flippingTime: 650,
+      flippingTime: isMobile ? 420 : 600,
     });
 
     flip.loadFromHTML(pages);
@@ -89,24 +103,28 @@
 
     flip.on('changeOrientation', () => {
       requestAnimationFrame(() => {
-        applyScale();
+        applyScale(true);
         updateUI(flip.getCurrentPageIndex());
       });
     });
 
     requestAnimationFrame(() => {
-      applyScale();
+      applyScale(true);
       updateUI(0);
+      warmImages();
     });
 
-    // Resize debounce
+    // Resize debounce — ignore mobile address-bar height jitter
     let rt = null;
     window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      if (w === lastViewportW && isMobile) return;
+      lastViewportW = w;
       clearTimeout(rt);
       rt = setTimeout(() => {
-        applyScale();
+        applyScale(false);
         updateUI(flip ? flip.getCurrentPageIndex() : 0);
-      }, 80);
+      }, 120);
     });
   }
 
@@ -164,7 +182,7 @@
       if (icon) {
         icon.className = document.fullscreenElement ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
       }
-      requestAnimationFrame(applyScale);
+      requestAnimationFrame(() => applyScale(true));
     });
   }
 
